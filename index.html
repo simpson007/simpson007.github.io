@@ -1,227 +1,398 @@
-<!DOCTYPE html><html lang="zh-CN" data-theme="light"><head><meta charset="UTF-8"><meta http-equiv="X-UA-Compatible" content="IE=edge"><meta name="viewport" content="width=device-width,initial-scale=1"><title>于沈健の博客 - [object Object]</title><meta name="keywords" content="前端博客"><meta name="author" content="于沈健"><meta name="copyright" content="于沈健"><meta name="format-detection" content="telephone=no"><meta name="theme-color" content="#ffffff"><meta name="description" content="没有欲望，何来胜利">
-<meta property="og:type" content="website">
-<meta property="og:title" content="于沈健の博客">
-<meta property="og:url" content="http://example.com/index.html">
-<meta property="og:site_name" content="于沈健の博客">
-<meta property="og:description" content="没有欲望，何来胜利">
-<meta property="og:locale" content="zh_CN">
-<meta property="og:image" content="http://example.com/img/avatar.jpg">
-<meta property="article:author" content="于沈健">
-<meta property="article:tag" content="前端博客">
-<meta name="twitter:card" content="summary">
-<meta name="twitter:image" content="http://example.com/img/avatar.jpg"><link rel="shortcut icon" href="/img/favicon.png"><link rel="canonical" href="http://example.com/"><link rel="preconnect" href="//cdn.jsdelivr.net"/><link rel="preconnect" href="//fonts.googleapis.com" crossorigin=""/><link rel="preconnect" href="//busuanzi.ibruce.info"/><link rel="stylesheet" href="/css/index.css"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free/css/all.min.css" media="print" onload="this.media='all'"><link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Titillium+Web&amp;display=swap" media="print" onload="this.media='all'"><script>const GLOBAL_CONFIG = { 
-  root: '/',
-  algolia: undefined,
-  localSearch: undefined,
-  translate: undefined,
-  noticeOutdate: undefined,
-  highlight: {"plugin":"highlighjs","highlightCopy":true,"highlightLang":true,"highlightHeightLimit":false},
-  copy: {
-    success: '复制成功',
-    error: '复制错误',
-    noSupport: '浏览器不支持'
-  },
-  relativeDate: {
-    homepage: false,
-    post: false
-  },
-  runtime: '天',
-  date_suffix: {
-    just: '刚刚',
-    min: '分钟前',
-    hour: '小时前',
-    day: '天前',
-    month: '个月前'
-  },
-  copyright: undefined,
-  lightbox: 'fancybox',
-  Snackbar: undefined,
-  source: {
-    jQuery: 'https://cdn.jsdelivr.net/npm/jquery@latest/dist/jquery.min.js',
-    justifiedGallery: {
-      js: 'https://cdn.jsdelivr.net/npm/justifiedGallery/dist/js/jquery.justifiedGallery.min.js',
-      css: 'https://cdn.jsdelivr.net/npm/justifiedGallery/dist/css/justifiedGallery.min.css'
-    },
-    fancybox: {
-      js: 'https://cdn.jsdelivr.net/npm/@fancyapps/fancybox@latest/dist/jquery.fancybox.min.js',
-      css: 'https://cdn.jsdelivr.net/npm/@fancyapps/fancybox@latest/dist/jquery.fancybox.min.css'
-    }
-  },
-  isPhotoFigcaption: false,
-  islazyload: false,
-  isanchor: false
-}</script><script id="config-diff">var GLOBAL_CONFIG_SITE = { 
-  isPost: false,
-  isHome: true,
-  isHighlightShrink: true,
-  isToc: false,
-  postUpdate: '2022-10-17 11:22:21'
-}</script><noscript><style type="text/css">
-  #nav {
-    opacity: 1
-  }
-  .justified-gallery img {
-    opacity: 1
-  }
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta
+    name="description"
+    content="yusj — Full-Stack & AI Application Engineer. 专注前端架构、流式交互、Agent 工作流与生产级全栈工程落地。"
+  />
+  <meta name="theme-color" content="#f7f3eb" />
+  <title>yusj — Full-Stack &amp; AI Application Engineer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Noto+Sans+SC:wght@400;500;600&family=Noto+Serif+SC:wght@600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="./assets/style.css" />
+</head>
+<body>
+  <div class="read-progress" id="readProgress" aria-hidden="true"></div>
+  <canvas class="ink-canvas" id="inkCanvas" aria-hidden="true"></canvas>
 
-  #recent-posts time,
-  #post-meta time {
-    display: inline !important
-  }
-</style></noscript><script>(win=>{
-    win.saveToLocal = {
-      set: function setWithExpiry(key, value, ttl) {
-        if (ttl === 0) return
-        const now = new Date()
-        const expiryDay = ttl * 86400000
-        const item = {
-          value: value,
-          expiry: now.getTime() + expiryDay,
-        }
-        localStorage.setItem(key, JSON.stringify(item))
-      },
+  <!-- 桌面端自定义墨点跟随光标 -->
+  <div class="custom-cursor" id="customCursor" aria-hidden="true">
+    <span class="cursor-label" id="cursorLabel"></span>
+  </div>
 
-      get: function getWithExpiry(key) {
-        const itemStr = localStorage.getItem(key)
+  <!-- 极淡远山轮廓 -->
+  <div class="ink-bg" aria-hidden="true">
+    <svg viewBox="0 0 1440 360" preserveAspectRatio="none">
+      <path
+        d="M0,265 C190,210 350,245 530,185 C710,125 870,210 1060,150 C1230,98 1340,145 1440,105 L1440,360 L0,360 Z"
+        fill="rgba(29, 27, 24, 0.028)"
+      />
+      <path
+        d="M0,305 C260,260 440,290 660,235 C870,180 1080,250 1280,200 C1360,180 1410,188 1440,180 L1440,360 L0,360 Z"
+        fill="rgba(46, 82, 80, 0.024)"
+      />
+    </svg>
+  </div>
 
-        if (!itemStr) {
-          return undefined
-        }
-        const item = JSON.parse(itemStr)
-        const now = new Date()
+  <!-- 顶部导航 -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#top" class="brand" aria-label="yusj 首页">
+        <span class="brand-mark" aria-hidden="true">y</span>
+        <span class="brand-text">yusj</span>
+      </a>
 
-        if (now.getTime() > item.expiry) {
-          localStorage.removeItem(key)
-          return undefined
-        }
-        return item.value
-      }
-    }
-  
-    win.getScript = url => new Promise((resolve, reject) => {
-      const script = document.createElement('script')
-      script.src = url
-      script.async = true
-      script.onerror = reject
-      script.onload = script.onreadystatechange = function() {
-        const loadState = this.readyState
-        if (loadState && loadState !== 'loaded' && loadState !== 'complete') return
-        script.onload = script.onreadystatechange = null
-        resolve()
-      }
-      document.head.appendChild(script)
-    })
-  
-      const asideStatus = saveToLocal.get('aside-status')
-      if (asideStatus !== undefined) {
-        if (asideStatus === 'hide') {
-          document.documentElement.classList.add('hide-aside')
-        } else {
-          document.documentElement.classList.remove('hide-aside')
-        }
-      }
-    })(window)</script><link rel="stylesheet" href="/xxx.css"><meta name="generator" content="Hexo 5.4.2"></head><body><div id="loading-box"><div class="loading-left-bg"></div><div class="loading-right-bg"></div><div class="spinner-box"><div class="configure-border-1"><div class="configure-core"></div></div><div class="configure-border-2"><div class="configure-core"></div></div><div class="loading-word">加载中...</div></div></div><div id="web_bg"></div><div id="sidebar"><div id="menu-mask"></div><div id="sidebar-menus"><div class="author-avatar"><img class="avatar-img" src="/img/avatar.jpg" onerror="onerror=null;src='/img/friend_404.gif'" alt="avatar"/></div><div class="site-data"><div class="data-item is-center"><div class="data-item-link"><a href="/archives/"><div class="headline">文章</div><div class="length-num">1</div></a></div></div></div><hr/><div class="menus_items"><div class="menus_item"><a class="site-page" href="/"><i class="fa-fw fas fa-home"></i><span> 首页</span></a></div><div class="menus_item"><a class="site-page" href="javascript:void(0);"><i class="fa-fw fa fa-book"></i><span> 文章</span><i class="fas fa-chevron-down expand"></i></a><ul class="menus_item_child"><li><a class="site-page child" href="/archives/"><i class="fa-fw fas fa-archive"></i><span> 归档</span></a></li><li><a class="site-page child" href="/tags/"><i class="fa-fw fas fa-tags"></i><span> 标签</span></a></li><li><a class="site-page child" href="/categories/"><i class="fa-fw fas fa-folder-open"></i><span> 分类</span></a></li></ul></div><div class="menus_item"><a class="site-page" href="javascript:void(0);"><i class="fa-fw fa fa-heartbeat"></i><span> 清单</span><i class="fas fa-chevron-down expand"></i></a><ul class="menus_item_child"><li><a class="site-page child" href="/music/"><i class="fa-fw fas fa-music"></i><span> 音乐</span></a></li><li><a class="site-page child" href="/gallery/"><i class="fa-fw fas fa-images"></i><span> 相册</span></a></li><li><a class="site-page child" href="/movies/"><i class="fa-fw fas fa-video"></i><span> 电影</span></a></li></ul></div><div class="menus_item"><a class="site-page" href="/link/"><i class="fa-fw fas fa-link"></i><span> 友链</span></a></div><div class="menus_item"><a class="site-page" href="/about/"><i class="fa-fw fas fa-heart"></i><span> 关于</span></a></div><div class="menus_item"><a class="site-page" href="/comments/"><i class="fa-fw fas fa-book"></i><span> 留言</span></a></div></div></div></div><div class="page" id="body-wrap"><header class="full_page" id="page-header" style="background-image: url('/img/bg.jpg')"><nav id="nav"><span id="blog_name"><a id="site-name" href="/">于沈健の博客</a></span><div id="menus"><div class="menus_items"><div class="menus_item"><a class="site-page" href="/"><i class="fa-fw fas fa-home"></i><span> 首页</span></a></div><div class="menus_item"><a class="site-page" href="javascript:void(0);"><i class="fa-fw fa fa-book"></i><span> 文章</span><i class="fas fa-chevron-down expand"></i></a><ul class="menus_item_child"><li><a class="site-page child" href="/archives/"><i class="fa-fw fas fa-archive"></i><span> 归档</span></a></li><li><a class="site-page child" href="/tags/"><i class="fa-fw fas fa-tags"></i><span> 标签</span></a></li><li><a class="site-page child" href="/categories/"><i class="fa-fw fas fa-folder-open"></i><span> 分类</span></a></li></ul></div><div class="menus_item"><a class="site-page" href="javascript:void(0);"><i class="fa-fw fa fa-heartbeat"></i><span> 清单</span><i class="fas fa-chevron-down expand"></i></a><ul class="menus_item_child"><li><a class="site-page child" href="/music/"><i class="fa-fw fas fa-music"></i><span> 音乐</span></a></li><li><a class="site-page child" href="/gallery/"><i class="fa-fw fas fa-images"></i><span> 相册</span></a></li><li><a class="site-page child" href="/movies/"><i class="fa-fw fas fa-video"></i><span> 电影</span></a></li></ul></div><div class="menus_item"><a class="site-page" href="/link/"><i class="fa-fw fas fa-link"></i><span> 友链</span></a></div><div class="menus_item"><a class="site-page" href="/about/"><i class="fa-fw fas fa-heart"></i><span> 关于</span></a></div><div class="menus_item"><a class="site-page" href="/comments/"><i class="fa-fw fas fa-book"></i><span> 留言</span></a></div></div><div id="toggle-menu"><a class="site-page"><i class="fas fa-bars fa-fw"></i></a></div></div></nav><div id="site-info"><h1 id="site-title">于沈健の博客</h1><div id="site_social_icons"><a class="social-icon" href="https://github.com/simpson007" target="_blank" title="Github"><i class="fab fa-github"></i></a><a class="social-icon" href="/993418465@qq.com" target="_blank" title="Email"><i class="fas fa-envelope"></i></a></div></div><div id="scroll-down"><i class="fas fa-angle-down scroll-down-effects"></i></div></header><main class="layout" id="content-inner"><div class="recent-posts" id="recent-posts"><div class="recent-post-item"><div class="post_cover left_radius"><a href="/2022/07/27/hello-world/" title="Hello World">     <img class="post_bg" src="https://cdn.jsdelivr.net/npm/butterfly-extsrc@1/img/default.jpg" onerror="this.onerror=null;this.src='/img/404.jpg'" alt="Hello World"></a></div><div class="recent-post-info"><a class="article-title" href="/2022/07/27/hello-world/" title="Hello World">Hello World</a><div class="article-meta-wrap"><span class="post-meta-date"><i class="far fa-calendar-alt"></i><span class="article-meta-label">发表于</span><time datetime="2022-07-27T15:51:47.238Z" title="发表于 2022-07-27 23:51:47">2022-07-27</time></span></div><div class="content">Welcome to Hexo! This is your very first post. Check documentation for more info. If you get any problems when using Hexo, you can find the answer in troubleshooting or you can ask me on GitHub.
-Quick StartCreate a new post1$ hexo new &quot;My New Post&quot;
+      <nav class="site-nav" aria-label="主导航">
+        <a href="#work" data-i18n="navWork">作品</a>
+        <a href="#also" data-i18n="navAlso">实践</a>
+        <a href="#skills" data-i18n="navSkills">技能</a>
+        <a href="#contact" data-i18n="navContact">联系</a>
+      </nav>
 
-More info: Writing
-Run server1$ hexo server
+      <div class="header-actions">
+        <span class="status-pill">
+          <span class="status-dot" aria-hidden="true"></span>
+          <span data-i18n="statusText">在线 · 欢迎交流</span>
+        </span>
+        <button type="button" class="lang-btn" id="langToggle" aria-label="切换语言">EN</button>
+      </div>
+    </div>
+  </header>
 
-More info: Server
-Generate static files1$ hexo generate
+  <main id="top">
+    <!-- 首屏 -->
+    <section class="hero container">
+      <div class="hero-main">
+        <p class="eyebrow hero-stagger" data-i18n="heroEyebrow">FULL-STACK &amp; AI APPLICATION ENGINEER</p>
 
-More info: Generating
-Deploy to remote sites1$ hexo deploy
+        <div class="hero-title-row hero-stagger">
+          <h1 class="hero-name">yusj</h1>
+          <span class="seal-tag" aria-hidden="true">DEV · AI</span>
+        </div>
 
-More info: Deployment
-</div></div></div><nav id="pagination"><div class="pagination"><span class="page-number current">1</span></div></nav></div><div class="aside-content" id="aside-content"><div class="card-widget card-info"><div class="card-info-avatar is-center"><img class="avatar-img" src="/img/avatar.jpg" onerror="this.onerror=null;this.src='/img/friend_404.gif'" alt="avatar"/><div class="author-info__name">于沈健</div><div class="author-info__description">没有欲望，何来胜利</div></div><div class="card-info-data"><div class="card-info-data-item is-center"><a href="/archives/"><div class="headline">文章</div><div class="length-num">1</div></a></div></div><a class="button--animated" id="card-info-btn" target="_blank" rel="noopener" href="https://github.com/simpson007"><i class="fab fa-github"></i><span>Follow Me</span></a><div class="card-info-social-icons is-center"><a class="social-icon" href="https://github.com/simpson007" target="_blank" title="Github"><i class="fab fa-github"></i></a><a class="social-icon" href="/993418465@qq.com" target="_blank" title="Email"><i class="fas fa-envelope"></i></a></div></div><div class="card-widget card-announcement"><div class="item-headline"><i class="fas fa-bullhorn card-announcement-animation"></i><span>公告</span></div><div class="announcement_content">This is my Blog</div></div><div class="sticky_layout"><div class="card-widget card-recent-post"><div class="item-headline"><i class="fas fa-history"></i><span>最新文章</span></div><div class="aside-list"><div class="aside-list-item"><a class="thumbnail" href="/2022/07/27/hello-world/" title="Hello World"><img src="https://cdn.jsdelivr.net/npm/butterfly-extsrc@1/img/default.jpg" onerror="this.onerror=null;this.src='/img/404.jpg'" alt="Hello World"/></a><div class="content"><a class="title" href="/2022/07/27/hello-world/" title="Hello World">Hello World</a><time datetime="2022-07-27T15:51:47.238Z" title="发表于 2022-07-27 23:51:47">2022-07-27</time></div></div></div></div><div class="card-widget" id="card-newest-comments"><div class="item-headline"><i class="fas fa-bolt"></i><span>最新评论</span></div><div class="aside-list"><span>正在加载中...</span></div></div><div class="card-widget card-archives"><div class="item-headline"><i class="fas fa-archive"></i><span>归档</span></div><ul class="card-archive-list"><li class="card-archive-list-item"><a class="card-archive-list-link" href="/archives/2022/07/"><span class="card-archive-list-date">七月 2022</span><span class="card-archive-list-count">1</span></a></li></ul></div><div class="card-widget card-webinfo"><div class="item-headline"><i class="fas fa-chart-line"></i><span>网站资讯</span></div><div class="webinfo"><div class="webinfo-item"><div class="item-name">文章数目 :</div><div class="item-count">1</div></div><div class="webinfo-item"><div class="item-name">已运行时间 :</div><div class="item-count" id="runtimeshow" data-publishDate="2022-06-23T08:00:00.000Z"></div></div><div class="webinfo-item"><div class="item-name">本站总字数 :</div><div class="item-count">75</div></div><div class="webinfo-item"><div class="item-name">本站访客数 :</div><div class="item-count" id="busuanzi_value_site_uv"></div></div><div class="webinfo-item"><div class="item-name">本站总访问量 :</div><div class="item-count" id="busuanzi_value_site_pv"></div></div><div class="webinfo-item"><div class="item-name">最后更新时间 :</div><div class="item-count" id="last-push-date" data-lastPushDate="2022-10-17T03:22:21.775Z"></div></div></div></div></div></div></main><footer id="footer" style="background-image: url('/img/bg.jpg')"><div id="footer-wrap"><div class="copyright">&copy;2020 - 2022 By 于沈健</div><div class="framework-info"><span>框架 </span><a target="_blank" rel="noopener" href="https://hexo.io">Hexo</a><span class="footer-separator">|</span><span>主题 </span><a target="_blank" rel="noopener" href="https://github.com/jerryc127/hexo-theme-butterfly">Butterfly</a></div><div class="framework-info"><img class="icp-icon" src="https://cdn.jsdelivr.net/gh/Bhaoo/Cuckoo@2.0.1/assets/images/beian.png"/><span> </span><a target="_blank" rel="noopener" href="https://beian.miit.gov.cn/">苏ICP备2022027393号-1</a></div></div></footer></div><div id="rightside"><div id="rightside-config-hide"><button id="hide-aside-btn" type="button" title="单栏和双栏切换"><i class="fas fa-arrows-alt-h"></i></button></div><div id="rightside-config-show"><button id="go-up" type="button" title="回到顶部"><i class="fas fa-arrow-up"></i></button></div></div><div><script src="/js/utils.js"></script><script src="/js/main.js"></script><script>var preloader = {
-  endLoading: () => {
-    document.body.style.overflow = 'auto';
-    document.getElementById('loading-box').classList.add("loaded")
-  },
-  initLoading: () => {
-    document.body.style.overflow = '';
-    document.getElementById('loading-box').classList.remove("loaded")
+        <p class="hero-claim hero-stagger" data-i18n="heroClaim">
+          专注前端架构、流式交互与 AI 应用的端到端工程落地。
+        </p>
 
-  }
-}
-window.addEventListener('load',preloader.endLoading())</script><div class="js-pjax"></div><script src="xxxx"></script><script id="click-heart" src="https://cdn.jsdelivr.net/npm/butterfly-extsrc@1/dist/click-heart.min.js" async="async" mobile="false"></script><script src="https://cdn.jsdelivr.net/npm/pjax/pjax.min.js"></script><script>let pjaxSelectors = [
-  'title',
-  '#config-diff',
-  '#body-wrap',
-  '#rightside-config-hide',
-  '#rightside-config-show',
-  '.js-pjax'
-]
+        <ul class="hero-pillars hero-stagger">
+          <li data-i18n="heroPillar1">设计并实现过基于 fetch + ReadableStream 的 SSE 流式渲染引擎，以及 15+ 节点可视化工作流编排画布；</li>
+          <li data-i18n="heroPillar2">独立构建具备状态机、实体管理与叙事校验的 Go + Vue 3 AI 文字冒险引擎《宿命之下》；</li>
+          <li data-i18n="heroPillar3">具备完整的服务端与容器化部署能力，5 个个人全栈作品与双机加密监控体系均已公网在线运行。</li>
+        </ul>
 
-if (false) {
-  pjaxSelectors.unshift('meta[property="og:image"]', 'meta[property="og:title"]', 'meta[property="og:url"]')
-}
+        <div class="hero-cta hero-stagger">
+          <a href="#work" class="btn btn-primary magnetic" data-cursor="Explore" data-i18n="ctaWork">查看开源与线上作品</a>
+          <a href="https://github.com/simpson007" target="_blank" rel="noreferrer" class="btn btn-ghost magnetic" data-cursor="GitHub">
+            GitHub <span class="arrow" aria-hidden="true">↗</span>
+          </a>
+          <a href="#contact" class="btn btn-ghost magnetic" data-cursor="Mail" data-i18n="ctaContact">
+            联系邮箱
+          </a>
+        </div>
+      </div>
 
-var pjax = new Pjax({
-  elements: 'a:not([target="_blank"]):not([href="/music/"]):not([href="/no-pjax/"])',
-  selectors: pjaxSelectors,
-  cacheBust: false,
-  analytics: false,
-  scrollRestoration: false
-})
+      <!-- 右侧工程概览卡（无多余隐私信息） -->
+      <aside class="hero-card hero-stagger tilt-card" aria-label="工程概览">
+        <div class="card-spotlight" aria-hidden="true"></div>
+        <div class="card-corner tl" aria-hidden="true"></div>
+        <div class="card-corner br" aria-hidden="true"></div>
 
-document.addEventListener('pjax:complete', function () {
-  window.refreshFn()
+        <div class="card-head">
+          <span class="card-kicker">ENGINEERING SNAPSHOT</span>
+          <span class="card-live-badge"><i aria-hidden="true"></i>5 LIVE</span>
+        </div>
 
-  document.querySelectorAll('script[data-pjax]').forEach(item => {
-    const newScript = document.createElement('script')
-    const content = item.text || item.textContent || item.innerHTML || ""
-    Array.from(item.attributes).forEach(attr => newScript.setAttribute(attr.name, attr.value))
-    newScript.appendChild(document.createTextNode(content))
-    item.parentNode.replaceChild(newScript, item)
-  })
+        <div class="card-meta-list">
+          <div class="meta-item">
+            <span class="meta-label" data-i18n="metaFocusLabel">主要方向</span>
+            <span class="meta-val" data-i18n="metaFocusVal">全栈开发 · AI 应用 · Agent 工程</span>
+          </div>
+          <div class="meta-item">
+            <span class="meta-label" data-i18n="metaStackLabel">核心技术栈</span>
+            <span class="meta-val">React · Vue 3 · TS · Node · Python · Go</span>
+          </div>
+          <div class="meta-item">
+            <span class="meta-label" data-i18n="metaLiveLabel">线上验证</span>
+            <span class="meta-val" data-i18n="metaLiveVal">5 个容器化作品 · 双机 EasyTier + 探针监控</span>
+          </div>
+          <div class="meta-item">
+            <span class="meta-label" data-i18n="metaMailLabel">联系邮箱</span>
+            <span class="meta-val">yy993418465@gmail.com</span>
+          </div>
+        </div>
+      </aside>
+    </section>
 
-  GLOBAL_CONFIG.islazyload && window.lazyLoadInstance.update()
+    <!-- 01 · 代表作品 -->
+    <section class="section container" id="work">
+      <div class="section-head reveal">
+        <span class="section-index">01</span>
+        <div>
+          <h2 class="section-title" data-i18n="workTitle">代表作品与线上演示</h2>
+          <p class="section-desc" data-i18n="workDesc">
+            所有项目均已完成容器化构建与公网 HTTPS 部署，可直接在线体验交互或查阅工程源码。
+          </p>
+        </div>
+      </div>
 
-  typeof chatBtnFn === 'function' && chatBtnFn()
-  typeof panguInit === 'function' && panguInit()
+      <div class="work-grid" id="workGrid">
+        <!-- 01 宿命之下 -->
+        <article class="work-card tilt-card reveal" data-skills="go,vue,ts,ws,docker" data-cursor="Inspect">
+          <div class="card-spotlight" aria-hidden="true"></div>
+          <div class="work-top">
+            <span class="work-num">01 / FLAGSHIP</span>
+            <span class="work-tag" data-i18n="p1Tag">AI 叙事引擎</span>
+          </div>
+          <h3 class="work-name" data-i18n="p1Name">宿命之下（FateBound）</h3>
+          <p class="work-summary" data-i18n="p1Desc">
+            基于 Go + Vue 3 构建的 AI 交互式文字冒险引擎。在服务端独立实现状态机推进、实体管理、长上下文摘要压缩、叙事一致性校验与可插拔模组（mods/FateBound），将 LLM 自由文本与确定性业务状态彻底解耦。
+          </p>
+          <div class="work-stack">
+            <span>Go · Gin/GORM</span>
+            <span>WebSocket</span>
+            <span>Vue 3 · TS</span>
+            <span>SQLite</span>
+            <span>Docker</span>
+          </div>
+          <div class="work-links">
+            <a href="https://story.justvibe.cloud/" target="_blank" rel="noreferrer" class="link-live" data-cursor="Live" data-i18n="btnLive">在线演示 ↗</a>
+            <a href="https://github.com/simpson007/ai-narrative-engine" target="_blank" rel="noreferrer" class="link-code" data-cursor="Code" data-i18n="btnCode">查看源码 ↗</a>
+          </div>
+        </article>
 
-  // google analytics
-  typeof gtag === 'function' && gtag('config', '', {'page_path': window.location.pathname});
+        <!-- 02 AI Realtime Chat -->
+        <article class="work-card tilt-card reveal" data-skills="react,next,node,ts,ws,docker" data-cursor="Inspect">
+          <div class="card-spotlight" aria-hidden="true"></div>
+          <div class="work-top">
+            <span class="work-num">02</span>
+            <span class="work-tag" data-i18n="p2Tag">实时通信 + AI 流式助手</span>
+          </div>
+          <h3 class="work-name">AI Realtime Chat</h3>
+          <p class="work-summary" data-i18n="p2Desc">
+            多人实时通信与 @AI 流式助手聊天室。实现多房间 Socket.IO 广播、游客转注册漏斗、流式回复与原地重试、接口分级限流，以及 Docker + Nginx + Cloudflare Tunnel 生产部署链路。
+          </p>
+          <div class="work-stack">
+            <span>Next.js 14</span>
+            <span>Express</span>
+            <span>Socket.IO</span>
+            <span>OpenAI SSE</span>
+            <span>Supabase</span>
+          </div>
+          <div class="work-links">
+            <a href="https://chat.justvibe.cloud/" target="_blank" rel="noreferrer" class="link-live" data-cursor="Live" data-i18n="btnLive">在线演示 ↗</a>
+            <a href="https://github.com/simpson007/ai-realtime-chat" target="_blank" rel="noreferrer" class="link-code" data-cursor="Code" data-i18n="btnCode">查看源码 ↗</a>
+          </div>
+        </article>
 
-  // baidu analytics
-  typeof _hmt === 'object' && _hmt.push(['_trackPageview',window.location.pathname]);
+        <!-- 03 LangGraph RAG Eval -->
+        <article class="work-card tilt-card reveal" data-skills="python,fastapi,langgraph,rag,docker" data-cursor="Inspect">
+          <div class="card-spotlight" aria-hidden="true"></div>
+          <div class="work-top">
+            <span class="work-num">03</span>
+            <span class="work-tag" data-i18n="p3Tag">有状态 Agent · 离线评测</span>
+          </div>
+          <h3 class="work-name">LangGraph RAG Eval Starter</h3>
+          <p class="work-summary" data-i18n="p3Desc">
+            面向生产环境的 Python/FastAPI Agent 工程模板：集成 LangGraph 原生 interrupt() / Command(resume) 人工审批状态机、Self-RAG 查询重写、BM25 + 向量 RRF 混合检索、SSE 流式接口与 20 题离线评测套件。
+          </p>
+          <div class="work-stack">
+            <span>Python</span>
+            <span>FastAPI</span>
+            <span>LangGraph</span>
+            <span>Hybrid RAG</span>
+            <span>Pytest</span>
+          </div>
+          <div class="work-links">
+            <a href="https://agent.justvibe.cloud/" target="_blank" rel="noreferrer" class="link-live" data-cursor="Live" data-i18n="btnApiDocs">在线演练 ↗</a>
+            <a href="https://github.com/simpson007/langgraph-rag-eval-starter" target="_blank" rel="noreferrer" class="link-code" data-cursor="Code" data-i18n="btnCode">查看源码 ↗</a>
+          </div>
+        </article>
 
-  typeof loadMeting === 'function' && document.getElementsByClassName('aplayer').length && loadMeting()
+        <!-- 04 StackLens -->
+        <article class="work-card tilt-card reveal" data-skills="react,next,ts,docker" data-cursor="Inspect">
+          <div class="card-spotlight" aria-hidden="true"></div>
+          <div class="work-top">
+            <span class="work-num">04</span>
+            <span class="work-tag" data-i18n="p4Tag">多栈代码认读与校验</span>
+          </div>
+          <h3 class="work-name">StackLens</h3>
+          <p class="work-summary" data-i18n="p4Desc">
+            面向多技术栈工程师的代码认读训练工具。所有技术论断均通过 Zod 绑定官方文档 URL 强校验以约束幻觉，结合 Shiki 静态语法高亮与 BYOK AI 助教，提升跨语言阅读效率。
+          </p>
+          <div class="work-stack">
+            <span>Next.js 16</span>
+            <span>TypeScript</span>
+            <span>Zod</span>
+            <span>Shiki</span>
+            <span>Tailwind 4</span>
+          </div>
+          <div class="work-links">
+            <a href="https://stacklens.justvibe.cloud/" target="_blank" rel="noreferrer" class="link-live" data-cursor="Live" data-i18n="btnLive">在线演示 ↗</a>
+            <a href="https://github.com/simpson007/stacklens" target="_blank" rel="noreferrer" class="link-code" data-cursor="Code" data-i18n="btnCode">查看源码 ↗</a>
+          </div>
+        </article>
 
-  // Analytics
-  if (false) {
-    MtaH5.pgv()
-  }
+        <!-- 05 Tools Hub -->
+        <article class="work-card tilt-card reveal" data-skills="vue,ts,docker" data-cursor="Inspect">
+          <div class="card-spotlight" aria-hidden="true"></div>
+          <div class="work-top">
+            <span class="work-num">05</span>
+            <span class="work-tag" data-i18n="p5Tag">纯前端 · 本地计算</span>
+          </div>
+          <h3 class="work-name">Tools Hub</h3>
+          <p class="work-summary" data-i18n="p5Desc">
+            纯浏览器端运行的开发者效率工具箱，所有处理均在本地完成、无数据上传。采用配置驱动注册表与组件按需懒加载架构，覆盖 12 类编解码、格式化与日常研发工具，内置中英文切换。
+          </p>
+          <div class="work-stack">
+            <span>Vue 3</span>
+            <span>TypeScript</span>
+            <span>Vite</span>
+            <span>Pinia</span>
+            <span>Vue I18n</span>
+          </div>
+          <div class="work-links">
+            <a href="https://tools.justvibe.cloud/" target="_blank" rel="noreferrer" class="link-live" data-cursor="Live" data-i18n="btnLive">在线演示 ↗</a>
+            <a href="https://github.com/simpson007/tools-hub" target="_blank" rel="noreferrer" class="link-code" data-cursor="Code" data-i18n="btnCode">查看源码 ↗</a>
+          </div>
+        </article>
+      </div>
+    </section>
 
-  // prismjs
-  typeof Prism === 'object' && Prism.highlightAll()
+    <!-- 02 · 更多工程实践 -->
+    <section class="section container" id="also">
+      <div class="section-head reveal">
+        <span class="section-index">02</span>
+        <div>
+          <h2 class="section-title" data-i18n="alsoTitle">更多工程实践与技术沉淀</h2>
+          <p class="section-desc" data-i18n="alsoDesc">
+            除线上 Web 服务外，在跨端应用测试、轻量运维基础设施及长期技术写作方面也有完整产出。
+          </p>
+        </div>
+      </div>
 
-  typeof preloader === 'object' && preloader.endLoading()
-})
+      <div class="also-list">
+        <a class="also-item reveal" href="https://github.com/simpson007/silverbits" target="_blank" rel="noreferrer" data-skills="vue,node,ts,pg" data-cursor="GitHub">
+          <div class="also-meta">
+            <h3>SilverBits</h3>
+            <span class="also-badge">UniApp · Express 5 · PostgreSQL · 424 Tests</span>
+          </div>
+          <p data-i18n="also1Desc">跨平台个人记账应用，支持 CSV/XLSX 导入、PaddleOCR 账单截图识别、LLM 自动分类，以及 41 组共 424 项 Vitest + fast-check 属性测试。</p>
+          <span class="also-arrow" aria-hidden="true">↗</span>
+        </a>
 
+        <a class="also-item reveal" href="https://status.justvibe.cloud/" target="_blank" rel="noreferrer" data-skills="docker,linux" data-cursor="Status">
+          <div class="also-meta">
+            <h3 data-i18n="also2Title">双机加密组网与自动化监控体系</h3>
+            <span class="also-badge">EasyTier P2P · Nezha v1 · Cloudflare Tunnel · Nginx</span>
+          </div>
+          <p data-i18n="also2Desc">双节点 2C2G 资源治理实践：EasyTier 4ms 加密直连、本地 buildx 跨架构打包、哪吒探针持续监测 5 站点 HTTP 200 与本地 SMTP 告警转发。</p>
+          <span class="also-arrow" aria-hidden="true">↗</span>
+        </a>
 
-document.addEventListener('pjax:send', function () {
-  typeof preloader === 'object' && preloader.initLoading()
-  
-  if (window.aplayers) {
-    for (let i = 0; i < window.aplayers.length; i++) {
-      if (!window.aplayers[i].options.fixed) {
-        window.aplayers[i].destroy()
-      }
-    }
-  }
+        <a class="also-item reveal" href="https://github.com/simpson007/hexo-blog" target="_blank" rel="noreferrer" data-skills="react,vue,langgraph,rag" data-cursor="Blog">
+          <div class="also-meta">
+            <h3 data-i18n="also3Title">技术博客（2020 – 2026）</h3>
+            <span class="also-badge">Hexo · Frontend · Full-Stack · AI Agent</span>
+          </div>
+          <p data-i18n="also3Desc">持续六年的工程实践记录，覆盖 Vue/React 前端架构、全栈工程化、SSE 流式解析、Hybrid RAG 检索与 Agent 状态机设计。</p>
+          <span class="also-arrow" aria-hidden="true">↗</span>
+        </a>
+      </div>
+    </section>
 
-  typeof typed === 'object' && typed.destroy()
+    <!-- 03 · 技能矩阵 -->
+    <section class="section container" id="skills">
+      <div class="section-head reveal">
+        <span class="section-index">03</span>
+        <div>
+          <h2 class="section-title" data-i18n="skillsTitle">核心技能与项目映射</h2>
+          <p class="section-desc" data-i18n="skillsDesc">
+            点击任意技术标签，即可高亮展示它在哪些线上作品中实际落地（再次点击取消筛选）。
+          </p>
+        </div>
+      </div>
 
-  //reset readmode
-  const $bodyClassList = document.body.classList
-  $bodyClassList.contains('read-mode') && $bodyClassList.remove('read-mode')
+      <div class="skills-wrap reveal">
+        <div class="skill-group">
+          <h3 class="skill-group-title" data-i18n="sg1">前端架构与复杂交互</h3>
+          <div class="skill-tags">
+            <button type="button" class="skill-chip" data-skill="react" data-cursor="Filter">React 18</button>
+            <button type="button" class="skill-chip" data-skill="next" data-cursor="Filter">Next.js</button>
+            <button type="button" class="skill-chip" data-skill="vue" data-cursor="Filter">Vue 3 / Pinia</button>
+            <button type="button" class="skill-chip" data-skill="ts" data-cursor="Filter">TypeScript</button>
+            <button type="button" class="skill-chip" data-skill="ws" data-cursor="Filter">SSE / WebSocket</button>
+          </div>
+        </div>
 
-})
+        <div class="skill-group">
+          <h3 class="skill-group-title" data-i18n="sg2">服务端与 AI Agent 工程</h3>
+          <div class="skill-tags">
+            <button type="button" class="skill-chip" data-skill="node" data-cursor="Filter">Node.js (Fastify / Express)</button>
+            <button type="button" class="skill-chip" data-skill="python" data-cursor="Filter">Python</button>
+            <button type="button" class="skill-chip" data-skill="fastapi" data-cursor="Filter">FastAPI</button>
+            <button type="button" class="skill-chip" data-skill="langgraph" data-cursor="Filter">LangGraph / HITL</button>
+            <button type="button" class="skill-chip" data-skill="rag" data-cursor="Filter">Hybrid RAG &amp; Eval</button>
+            <button type="button" class="skill-chip" data-skill="go" data-cursor="Filter">Go (Gin / GORM)</button>
+          </div>
+        </div>
 
-document.addEventListener('pjax:error', (e) => {
-  if (e.request.status === 404) {
-    pjax.loadUrl('/404.html')
-  }
-})</script><script async data-pjax src="//busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js"></script></div></body></html>
+        <div class="skill-group">
+          <h3 class="skill-group-title" data-i18n="sg3">数据存储与生产运维</h3>
+          <div class="skill-tags">
+            <button type="button" class="skill-chip" data-skill="pg" data-cursor="Filter">PostgreSQL / SQLite</button>
+            <button type="button" class="skill-chip" data-skill="docker" data-cursor="Filter">Docker / Nginx</button>
+            <button type="button" class="skill-chip" data-skill="linux" data-cursor="Filter">Cloudflare Tunnel / EasyTier</button>
+          </div>
+        </div>
+
+        <div class="skill-hint-row">
+          <p class="skill-hint" id="skillHint" aria-live="polite" data-i18n="skillHintDefault">
+            当前展示全部作品 · 点击上方任意技术标签可联动高亮对应项目
+          </p>
+          <button type="button" class="skill-reset" id="skillReset" hidden data-i18n="skillReset">重置筛选</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 04 · 联系方式 -->
+    <section class="section contact-section container" id="contact">
+      <div class="contact-box tilt-card reveal">
+        <div class="card-spotlight" aria-hidden="true"></div>
+        <span class="section-index">04</span>
+        <h2 class="contact-title">
+          <span id="typewriterText" data-i18n="contactTitle">欢迎通过邮件交流技术与合作。</span><span class="caret" aria-hidden="true"></span>
+        </h2>
+        <p class="contact-desc" data-i18n="contactDesc">
+          关于项目细节、技术交流或合作意向，欢迎直接发邮件至以下地址。
+        </p>
+
+        <div class="contact-actions">
+          <button type="button" class="btn btn-primary magnetic" id="copyEmailBtn" data-email="yy993418465@gmail.com" data-cursor="Copy">
+            <span data-i18n="copyEmailLabel">复制邮箱：</span>yy993418465@gmail.com
+          </button>
+          <a href="mailto:yy993418465@gmail.com" class="btn btn-ghost magnetic" data-cursor="Mail" data-i18n="sendMail">发送邮件 ↗</a>
+          <a href="https://github.com/simpson007" target="_blank" rel="noreferrer" class="btn btn-ghost magnetic" data-cursor="GitHub">GitHub ↗</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer container">
+    <p>© 2020–2026 yusj</p>
+    <div class="footer-links">
+      <a href="https://github.com/simpson007" target="_blank" rel="noreferrer">GitHub</a>
+      <a href="https://status.justvibe.cloud/" target="_blank" rel="noreferrer" data-i18n="footerStatus">服务监控</a>
+      <a href="mailto:yy993418465@gmail.com">Email</a>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="./assets/main.js"></script>
+</body>
+</html>
